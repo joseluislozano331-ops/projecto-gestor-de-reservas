@@ -38,7 +38,9 @@
 
     header {
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 0 50px;
+      padding: 0 50px !important;
+      min-height: 0 !important;
+      height: auto !important;
       display: flex;
       align-items: center;
     }
@@ -48,6 +50,8 @@
       gap: 35px;
       font-size: 0;
       border: none;
+      padding: 0 !important;
+      margin: 0 !important;
     }
 
     nav a {
@@ -55,7 +59,7 @@
       text-decoration: none !important;
       font-weight: 700;
       font-size: 15px;
-      padding: 20px 0;
+      padding: 14px 0 !important;
       border-bottom: 3px solid transparent !important;
       margin-bottom: -1px;
       position: relative;
