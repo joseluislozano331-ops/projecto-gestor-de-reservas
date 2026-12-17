@@ -294,7 +294,16 @@
         <form id="booking-form">
           <label>Nom <input name="name" placeholder="Nom de l'usuari" required minlength="2" maxlength="100"></label>
           <label>Data <input name="date" type="date" required></label>
-          <label>Hora (durada activa) <select name="time" required disabled><option value="">Consulta una data</option></select></label>
+          <label>Hora (durada activa)
+            <select name="time" required>
+              <option value="">Selecciona una durada</option>
+              <option value="2h">2 hores</option>
+              <option value="4h">4 hores</option>
+              <option value="8h">8 hores</option>
+              <option value="12h">12 hores</option>
+              <option value="24h">24 hores (tot el dia)</option>
+            </select>
+          </label>
           <label>Quantitat de jugadors <input name="diners" type="number" min="1" max="8" placeholder="Mínim / màxim jugadors" required></label>
           <label>Regió
             <select name="region" required>
