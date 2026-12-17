@@ -160,6 +160,10 @@
       font-weight: 600;
     }
 
+    #booking-form label.full-width {
+      grid-column: 1 / -1;
+    }
+
     #booking-form button {
       grid-column: 1 / -1;
       justify-self: start;
@@ -288,10 +292,30 @@
       <h2>Dades de la reserva</h2>
       <div class="section-content">
         <form id="booking-form">
-          <label>Nom <input name="name" required minlength="2" maxlength="100"></label>
+          <label>Nom <input name="name" placeholder="Nom de l'usuari" required minlength="2" maxlength="100"></label>
           <label>Data <input name="date" type="date" required></label>
-          <label>Hora <select name="time" required disabled><option value="">Consulta una data</option></select></label>
-          <label>Comensáls <input name="diners" type="number" min="1" max="8" required></label>
+          <label>Hora (durada activa) <select name="time" required disabled><option value="">Consulta una data</option></select></label>
+          <label>Quantitat de jugadors <input name="diners" type="number" min="1" max="8" placeholder="Mínim / màxim jugadors" required></label>
+          <label>Regió
+            <select name="region" required>
+              <option value="">Selecciona una regió</option>
+              <option value="eu-west">Europa Oest (Madrid / París)</option>
+              <option value="eu-central">Europa Central (Frankfurt)</option>
+              <option value="na-east">Amèrica del Nord Est</option>
+              <option value="sa-east">Amèrica del Sud</option>
+            </select>
+          </label>
+          <label>Mode de joc
+            <select name="gamemode" required>
+              <option value="">Selecciona un mode</option>
+              <option value="survival">Supervivència (Survival)</option>
+              <option value="creative">Creatiu (Creative)</option>
+              <option value="adventure">Aventura (Adventure)</option>
+              <option value="hardcore">Extrem (Hardcore)</option>
+              <option value="minigames">Minijocs / Mods</option>
+            </select>
+          </label>
+          <label class="full-width">Port / IP del servidor <input name="server_ip" placeholder="Ex: play.elmeuservidor.cat:25565" required></label>
           <button type="submit">Reservar</button>
         </form>
         <p id="booking-status" role="status">TODO F4: connectar el formulari.</p>
