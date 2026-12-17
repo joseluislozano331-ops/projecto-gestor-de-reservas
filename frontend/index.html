@@ -6,44 +6,326 @@
   <title>ReservaFàcil · Esquelet</title>
   <link rel="stylesheet" href="/css/styles.css">
   <script type="module" src="/js/app.js"></script>
+  <style>
+    :root {
+      --bg-dark: #090d0a;
+      --bg-glow: #122616;
+      --card-bg: #161817;
+      --card-header: #1d201e;
+      --border-color: #2b2f2d;
+      --green-accent: #5cb85c;
+      --green-hover: #4cae4c;
+      --text-main: #ffffff;
+      --text-muted: #9ca3af;
+      --input-bg: #111312;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, var(--bg-glow) 0%, var(--bg-dark) 55%);
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 50px;
+    }
+
+    /* Навігація */
+    header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      color: transparent; /* Ховає крапки · між посиланнями */
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding-bottom: 6px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a:first-child {
+      color: var(--text-main);
+    }
+
+    nav a:first-child {
+      border-bottom: 3px solid var(--green-accent);
+    }
+
+    /* Головний блок заголовків */
+    .hero {
+      text-align: center;
+      padding: 40px 20px 30px;
+    }
+
+    .minecraft_hosting {
+      color: var(--green-accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .server_reservations,
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Контейнер секцій */
+    main {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    section {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    section > h2 {
+      background-color: var(--card-header);
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-color);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Міні-блок Minecraft перед заголовком секції */
+    section > h2::before {
+      content: "";
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border-radius: 3px;
+      background: linear-gradient(to bottom, #5cb85c 35%, #795548 35%);
+      flex-shrink: 0;
+    }
+
+    .section-content {
+      padding: 22px 24px;
+    }
+
+    /* Форма бронювання */
+    #booking-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    #booking-form label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    #booking-form button {
+      grid-column: 1 / -1;
+      justify-self: start;
+      margin-top: 4px;
+    }
+
+    input, select {
+      background-color: var(--input-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 11px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--green-accent);
+    }
+
+    select:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    button[type="submit"] {
+      background-color: var(--green-accent);
+      color: #0b140c;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button[type="submit"]:hover {
+      background-color: var(--green-hover);
+    }
+
+    [role="status"] {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #6b7280;
+      font-style: italic;
+    }
+
+    /* Чат */
+    #messages {
+      min-height: 200px;
+      background-color: #121413;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    #chat-form {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    #chat-form label {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Умови */
+    .conditions-body p {
+      font-size: 14px;
+      color: #d1d5db;
+      margin-bottom: 10px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .conditions-body p:first-child {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .conditions-body p::before {
+      content: "▪";
+      color: var(--green-accent);
+      position: absolute;
+      left: 0;
+    }
+
+    @media (max-width: 600px) {
+      #booking-form {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <!-- TODO F1/F4: identitat, servei, horaris i condicions coherents amb config.js. -->
-  <header><h1>CRS "CREACIO AND RESERVA DE SERVIDORS"</h1><p>TODO: presentació del negoci.</p>
-    <nav><a href="#reserva">Reservar</a> · <a href="#assistent">Assistent</a> · <a href="/gestion/">Gestió</a></nav>
+  <header>
+    <nav>
+      <a href="#reserva">Reservar</a> · 
+      <a href="#assistent">Assistent</a> · 
+      <a href="/gestion/">Gestió</a>
+    </nav>
   </header>
-      <h3 class="minecraft_hosting">MINECRAFT HOSTING</h3>
-      <h2 class="server_reservations">SERVER RESERVATIONS</h2>
+
+  <div class="hero">
+    <h3 class="minecraft_hosting">MINECRAFT HOSTING</h3>
+    <h2 class="server_reservations">SERVER RESERVATIONS</h2>
+    <h1>CRS "CREACIO AND RESERVA DE SERVIDORS"</h1>
+    <p>TODO: presentació del negoci.</p>
+  </div>
+
   <main>
     <section id="reserva">
       <h2>Dades de la reserva</h2>
-      <form id="booking-form">
-        <label>Nom <input name="name" required minlength="2" maxlength="100"></label>
-        <label>Data <input name="date" type="date" required></label>
-        <label>Hora <select name="time" required disabled><option value="">Consulta una data</option></select></label>
-        <label>Comensáls <input name="diners" type="number" min="1" max="8" required></label>
-        <button type="submit">Reservar</button>
-      </form>
-      <p id="booking-status" role="status">TODO F4: connectar el formulari.</p>
+      <div class="section-content">
+        <form id="booking-form">
+          <label>Nom <input name="name" required minlength="2" maxlength="100"></label>
+          <label>Data <input name="date" type="date" required></label>
+          <label>Hora <select name="time" required disabled><option value="">Consulta una data</option></select></label>
+          <label>Comensáls <input name="diners" type="number" min="1" max="8" required></label>
+          <button type="submit">Reservar</button>
+        </form>
+        <p id="booking-status" role="status">TODO F4: connectar el formulari.</p>
+      </div>
     </section>
+
     <section id="assistent">
       <h2>Reserva del servidor</h2>
-      <div id="messages" role="log" aria-live="polite"><p>TODO F5: missatge de benvinguda.</p></div>
-      <form id="chat-form">
-        <label>Missatge <input name="message" maxlength="500" required></label>
-        <button type="submit">Enviar</button>
-      </form>
-      <p id="chat-status" role="status"></p>
+      <div class="section-content">
+        <div id="messages" role="log" aria-live="polite"><p>TODO F5: missatge de benvinguda.</p></div>
+        <form id="chat-form">
+          <label>Missatge <input name="message" maxlength="500" required></label>
+          <button type="submit">Enviar</button>
+        </form>
+        <p id="chat-status" role="status"></p>
+      </div>
     </section>
-    <section><h2>Condicions</h2><p>TODO F1: Les dades mínimes</p>
-      <p>Nom (del usuari que vol crear el servidor)</p>
-      <p>Hora (durada on el servidor esta actiu durant el dia)</p>
-      <p>Regió (Per trobar un servidor proper i hi hagi millor rendiment)</p>
-      <p>Usuari i quantitat (jugadors minims i maxims que necessiten)</p>
-      <p>Especificar el port/IP del servidor (Per poder-s'hi unir sense problemes i evitar que un altre usuari utilitzi el mateix port o IP)</p>
-      <p>Mode de joc (El mode de joc escollit per l'usuari per al qual es sol·licita el servidor)</p>
+
+    <section>
+      <h2>Condicions</h2>
+      <div class="section-content conditions-body">
+        <p>TODO F1: Les dades mínimes</p>
+        <p>Nom (del usuari que vol crear el servidor)</p>
+        <p>Hora (durada on el servidor esta actiu durant el dia)</p>
+        <p>Regió (Per trobar un servidor proper i hi hagi millor rendiment)</p>
+        <p>Usuari i quantitat (jugadors minims i maxims que necessiten)</p>
+        <p>Especificar el port/IP del servidor (Per poder-s'hi unir sense problemes i evitar que un altre usuari utilitzi el mateix port o IP)</p>
+        <p>Mode de joc (El mode de joc escollit per l'usuari per al qual es sol·licita el servidor)</p>
+      </div>
     </section>
   </main>
+
+  <script src="js/Click.js"></script>
 </body>
 </html>
-<script src="js/Click.js"></script>
+
