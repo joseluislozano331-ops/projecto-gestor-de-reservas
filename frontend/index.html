@@ -69,11 +69,10 @@
     }
 
     nav a:hover,
-    nav a:first-child {
+    nav a.active,
+    nav a.is-active,
+    nav a[aria-current="page"] {
       color: var(--text-main);
-    }
-
-    nav a:first-child {
       border-bottom-color: var(--green-accent);
     }
 
@@ -274,7 +273,7 @@
   <!-- TODO F1/F4: identitat, servei, horaris i condicions coherents amb config.js. -->
   <header>
     <nav>
-      <a href="#reserva">Reservar</a> · 
+      <a href="#reserva" class="active">Reservar</a> · 
       <a href="#assistent">Assistent</a> · 
       <a href="/gestion/">Gestió</a>
     </nav>
@@ -329,5 +328,13 @@
   </main>
 
   <script src="js/Click.js"></script>
+  <script>
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', function () {
+        document.querySelectorAll('nav a').forEach(el => el.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>
