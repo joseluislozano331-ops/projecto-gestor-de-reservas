@@ -36,30 +36,29 @@
       padding-bottom: 50px;
     }
 
-    /* Навігація */
     header {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      padding: 18px 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0 50px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
     }
 
     nav {
       display: flex;
-      gap: 25px;
-      color: transparent; /* Ховає крапки · між посиланнями */
+      gap: 35px;
+      font-size: 0;
+      border: none;
     }
 
     nav a {
       color: var(--text-muted);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 15px;
-      padding-bottom: 6px;
-      transition: color 0.2s;
+      padding: 20px 0;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
     }
 
     nav a:hover,
@@ -68,10 +67,9 @@
     }
 
     nav a:first-child {
-      border-bottom: 3px solid var(--green-accent);
+      border-bottom-color: var(--green-accent);
     }
 
-    /* Головний блок заголовків */
     .hero {
       text-align: center;
       padding: 40px 20px 30px;
@@ -100,7 +98,6 @@
       font-size: 14px;
     }
 
-    /* Контейнер секцій */
     main {
       max-width: 850px;
       margin: 0 auto;
@@ -131,7 +128,6 @@
       gap: 12px;
     }
 
-    /* Міні-блок Minecraft перед заголовком секції */
     section > h2::before {
       content: "";
       display: inline-block;
@@ -146,7 +142,6 @@
       padding: 22px 24px;
     }
 
-    /* Форма бронювання */
     #booking-form {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -211,7 +206,6 @@
       font-style: italic;
     }
 
-    /* Чат */
     #messages {
       min-height: 200px;
       background-color: #121413;
@@ -239,7 +233,6 @@
       font-weight: 600;
     }
 
-    /* Умови */
     .conditions-body p {
       font-size: 14px;
       color: #d1d5db;
@@ -261,6 +254,9 @@
     }
 
     @media (max-width: 600px) {
+      header {
+        padding: 0 20px;
+      }
       #booking-form {
         grid-template-columns: 1fr;
       }
@@ -328,4 +324,3 @@
   <script src="js/Click.js"></script>
 </body>
 </html>
-
