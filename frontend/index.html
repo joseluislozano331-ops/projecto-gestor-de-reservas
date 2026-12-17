@@ -52,13 +52,20 @@
 
     nav a {
       color: var(--text-muted);
-      text-decoration: none;
+      text-decoration: none !important;
       font-weight: 700;
       font-size: 15px;
       padding: 20px 0;
       border-bottom: 3px solid transparent;
       margin-bottom: -1px;
+      position: relative;
       transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav a::after,
+    nav a::before {
+      display: none !important;
+      content: none !important;
     }
 
     nav a:hover,
