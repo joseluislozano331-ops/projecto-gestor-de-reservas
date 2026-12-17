@@ -70,10 +70,6 @@
 
     nav a:hover {
       color: var(--text-main);
-    }
-
-    nav a.current-tab {
-      color: var(--text-main);
       border-bottom-color: var(--green-accent) !important;
     }
 
@@ -274,7 +270,7 @@
   <!-- TODO F1/F4: identitat, servei, horaris i condicions coherents amb config.js. -->
   <header>
     <nav>
-      <a href="#reserva" class="current-tab">Reservar</a> · 
+      <a href="#reserva">Reservar</a> · 
       <a href="#assistent">Assistent</a> · 
       <a href="/gestion/">Gestió</a>
     </nav>
@@ -329,14 +325,5 @@
   </main>
 
   <script src="js/Click.js"></script>
-  <script>
-    const navLinks = document.querySelectorAll('nav a');
-    navLinks.forEach(link => {
-      link.addEventListener('click', function () {
-        navLinks.forEach(el => el.classList.remove('current-tab'));
-        this.classList.add('current-tab');
-      });
-    });
-  </script>
 </body>
 </html>
