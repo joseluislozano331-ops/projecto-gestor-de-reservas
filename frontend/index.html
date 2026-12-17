@@ -185,9 +185,19 @@
       border-color: var(--green-accent);
     }
 
-    select:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    input[type="date"] {
+      color-scheme: dark;
+      cursor: pointer;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+      opacity: 0.8;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
     }
 
     button[type="submit"] {
@@ -358,5 +368,13 @@
   </main>
 
   <script src="js/Click.js"></script>
+  <script>
+    const dateInput = document.querySelector('input[type="date"]');
+    if (dateInput && dateInput.showPicker) {
+      dateInput.addEventListener('click', () => {
+        dateInput.showPicker();
+      });
+    }
+  </script>
 </body>
 </html>
